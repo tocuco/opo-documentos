@@ -38,26 +38,48 @@ def html_text(s):
     s = re.sub(r'(?i)<(br|/p|/div|/li|/tr|/h\d)[^>]*>', lambda m: m.group(0) + '\n', s)
     return clean(LH.fromstring('<div>' + s + '</div>').text_content())
 
+# ---------- estructura: libro › título › capítulo › sección
+NIVEL = [(r'libro|llibre', 1), (r't[íi]tulo|t[íi]tol', 2), (r'cap[íi]tulo|cap[íi]tol', 3), (r'subsecci', 5), (r'secci', 4)]
+APARTE = re.compile(r'^(Disposici|Anexo|Annex|ANEXO|ANNEX)', re.I)
+
+def level(t):
+    for rx, n in NIVEL:
+        if re.match(r'(?i)\s*(%s)' % rx, t): return n
+    return None
+
+def push(stack, n, name):
+    while stack and stack[-1][0] >= n: stack.pop()
+    stack.append((n, name.replace(' › ', ' - ').strip(' .')))
+
+def where(stack, head):
+    if APARTE.match(head or ''): return 'Anexos' if head[:1].lower() == 'a' else 'Disposiciones'
+    return ' › '.join(x[1] for x in stack)
+
 # ---------- BOE (castellano, texto consolidado vigente)
 def boe(bid):
     x = etree.fromstring(get('https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/%s/texto' % bid, accept='application/xml'))
-    out, path = [], []
+    out, stack = [], []
     for b in x.iter('bloque'):
         vs = b.findall('version')
         if not vs: continue
         ps = [clean(''.join(p.itertext())) for p in vs[-1].findall('.//p') if not (p.get('class') or '').startswith('nota')]
         ps = [p for p in ps if p]
         if b.get('tipo') == 'encabezado':
-            path = [' · '.join(ps)]
+            name = '. '.join(p.strip(' .') for p in ps)
+            if level(name): push(stack, level(name), name)
+            else: stack[:] = []
             continue
         if not ps or b.get('tipo') in ('firma', 'nota_inicial'): continue
         head = b.get('titulo') or ps[0]
         body = ps[1:] if ps[0].lower().startswith(head.lower()[:8]) else ps
         if ps[0].lower().startswith(head.lower()[:8]): head = ps[0]
-        out.append([head.strip(), '\n'.join(body), path[0] if path else ''])
+        out.append([head.strip(), '\n'.join(body), where(stack, head)])
     return out
 
 # ---------- Portal Jurídic (catalán y normas catalanas)
+KW = r'(?:Art[íi]culos?|Articles?|T[íi]tulo|T[íi]tol|Cap[íi]tulo|Cap[íi]tol|Secci[óo]n?)'
+RANGO = re.compile(r'(?:\s*\b%s\s+\w+\s*-\s*%s\s+\w+|\s*\b(?:Art[íi]culo|Article)\s+\d+)\s*$' % (KW, KW))
+
 def pjc(eli, lang):
     page = get('https://portaljuridic.gencat.cat/eli/' + eli).decode('utf-8', 'replace')
     m = re.search(r'documentId=(\d+)&(?:amp;)?idVersion=(\d+)', page)
@@ -66,13 +88,16 @@ def pjc(eli, lang):
     if ver: data['idVersion'] = ver
     d = json.loads(get('https://portaldogc.gencat.cat/eadop-rest/api/pjc/documentPJC', data))
     out = []
-    def walk(n, parent):
+    def walk(n, path):
         title = clean(n.get('title')); desc = clean(n.get('description'))
+        desc = re.sub(r'\s*(?:Art[íi]culo|Article)s? \d+[\w. ]*(?:-|a)\s*(?:Art[íi]culo|Article)?\s*\d+[\w. ]*$', '', desc).strip(' .')
         txt = html_text(n.get('text'))
         kids = n.get('children') or []
-        if txt: out.append([(title + ('. ' + desc if desc else '')) or parent, txt, parent])
-        for k in kids: walk(k, (title + (' · ' + desc if desc else '')) if kids else parent)
-    for n in d.get('bodyDocument') or []: walk(n, '')
+        desc = RANGO.sub('', desc).strip(' .')  # el índice del portal pega detrás qué capítulos abarca
+        name = title + ('. ' + desc if desc and desc != title else '')
+        if txt: out.append([name or (path[-1] if path else ''), txt, ' › '.join(path) if not APARTE.match(title) else where([], title)])
+        for k in kids: walk(k, path + [name] if level(title) else path)
+    for n in d.get('bodyDocument') or []: walk(n, [])
     if len(out) < 3:
         out = split_text(html_text(d.get('textDocument')), rx=HEAD_LEY)
     return out
@@ -83,23 +108,43 @@ HEAD = re.compile(r'^\s*((?:Art[íi]culo|Article)\s+\d+[\w.]*(?:\s*(?:bis|ter|qu
 HEAD_LEY = re.compile(r'^\s*((?:Art[íi]culo|Article)\s+\d+[\w.]*(?:\s*(?:bis|ter|quater))?\b.*|(?:Disposici[óo]n?|Disposició)\s+\w+.*|(?:ANEXO|ANNEX|Anexo|Annex)\b.*)$')
 
 def split_text(t, maxlen=3500, rx=None):
-    out, head, buf = [], '', []
+    out, head, buf, stack = [], '', [], []
     def flush():
         body = '\n'.join(buf).strip()
-        if not body and not head: return
-        part = 1
+        if not body: return
+        path, part = where(stack, head), 1
         while len(body) > maxlen:
             cut = body.rfind('\n', 0, maxlen)
             if cut < maxlen // 3: cut = body.rfind('. ', 0, maxlen) + 1
             if cut < maxlen // 3: cut = maxlen
-            out.append([head + (' (%d)' % part), body[:cut].strip(), '']); body = body[cut:].strip(); part += 1
-        out.append([head + (' (%d)' % part if part > 1 else ''), body, ''])
-    for line in t.split('\n'):
-        if len(line) < 140 and (rx or HEAD).match(line) and not re.search(r'\.{4,}', line):
+            out.append([head + (' (%d)' % part), body[:cut].strip(), path]); body = body[cut:].strip(); part += 1
+        out.append([head + (' (%d)' % part if part > 1 else ''), body, path])
+    lines = t.split('\n'); i = 0
+    while i < len(lines):
+        line = lines[i]; i += 1
+        # En las normas en texto corrido, «TÍTULO II» abre un nivel y la línea siguiente es su nombre.
+        if rx is HEAD_LEY and level(line) and len(line) < 140 and not re.search(r'\.{4,}', line) and re.match(r'(?i)\s*\S+\s+([IVXL]+\b|\d|pr[eo]limina|primer|segund|[úu]ni)', line):
+            flush(); head, buf = '', []
+            name = line.strip()
+            if i < len(lines) and len(lines[i]) < 140 and not (rx.match(lines[i]) or level(lines[i])) and not lines[i].rstrip().endswith('.'):
+                name += '. ' + lines[i].strip(); i += 1
+            push(stack, level(line), name)
+        elif len(line) < 140 and (rx or HEAD).match(line) and not re.search(r'\.{4,}', line):
             flush(); head, buf = line.strip(), []
         else: buf.append(line)
     flush()
-    return [s for s in out if s[1]]
+    return out
+
+def outline(s):
+    """Circulares e instrucciones: deduce la jerarquía de la numeración de sus apartados (I. › 1. › 1.1.)."""
+    stack = []
+    for a in s:
+        h = re.sub(r' \(\d+\)$', '', a[0]).strip()
+        m = re.match(r'(?:([IVX]{1,4})\.|(\d{1,2}(?:\.\d{1,2}){0,2})\.?)\s+\S', h)
+        if m: push(stack, 1 if m.group(1) else 2 + m.group(2).count('.'), h)
+        elif APARTE.match(h): push(stack, 1, h)
+        a[2] = ' › '.join(x[1] for x in stack)
+    return s
 
 def ocr(doc):
     with tempfile.TemporaryDirectory() as d:
@@ -178,14 +223,19 @@ def language(s):
 def both(key, obj):
     """Guarda el original en su idioma y la traducción automática en el otro."""
     lang = language(obj['s']); other = 'es' if lang == 'ca' else 'ca'
+    pair = 'cat|spa' if lang == 'ca' else 'spa|cat'
     save(key + '_' + lang, obj)
-    origin = sha(json.dumps(obj['s'], ensure_ascii=False).encode('utf-8'))
+    origin = sha(json.dumps([[a[0], a[1], ''] for a in obj['s']], ensure_ascii=False).encode('utf-8'))
+    porigin = sha(json.dumps([a[2] for a in obj['s']], ensure_ascii=False).encode('utf-8'))
     old = read(key + '_' + other)
-    if not old or old.get('from') != origin:
-        pair = 'cat|spa' if lang == 'ca' else 'spa|cat'
+    fresh = old and old.get('from') == origin
+    if not fresh or old.get('pfrom') != porigin:
         with ThreadPoolExecutor(4) as pool:
-            s = list(pool.map(lambda a: [translate_text(a[0], pair), translate_text(a[1], pair), ''], obj['s']))
-        t = dict(obj, s=s, mt=True, **{'from': origin, 'date': HOY})
+            names = sorted({a[2] for a in obj['s'] if a[2]})
+            paths = dict(zip(names, pool.map(lambda x: ' › '.join(translate_text(p, pair) for p in x.split(' › ')), names)))
+            if fresh: s = [[a[0], a[1], paths.get(o[2], '')] for a, o in zip(old['s'], obj['s'])]
+            else: s = list(pool.map(lambda a: [translate_text(a[0], pair), translate_text(a[1], pair), paths.get(a[2], '')], obj['s']))
+        t = dict(obj, s=s, mt=True, **{'from': origin, 'pfrom': porigin, 'date': HOY})
         if 't' in t: t['t'] = translate_text(t['t'], pair)
         save(key + '_' + other, t)
     plain = OUT / (key + '.json')
@@ -259,6 +309,7 @@ def main():
                 s = split_text(pdf_text(raw, info), 2500)
                 if not s: raise ValueError('sin texto')
                 obj = dict({'src': 'justicia.gencat.cat', 'date': HOY, 'pdf': sha(raw), 's': s}, **info)
+            obj = dict(obj, s=outline([list(a) for a in obj['s']]))
             both(k, obj); print(k, len(obj['s']))
         except Exception as e: fail(k, e)
     for k, title, url in cat['examen']:
@@ -273,6 +324,12 @@ def main():
                 d = json.loads(get('https://portaldogc.gencat.cat/eadop-rest/api/dogc/documentDOGC', {'documentId': did, 'language': 'ca_ES' if lang == 'ca' else 'es_ES'}))
                 save(k + '_' + lang, {'t': title, 'src': 'DOGC', 'date': HOY, 's': split_text(html_text(d['textDocument']), 3000)}); print(k, lang)
             except Exception as e: fail(k + ' ' + lang, e)
+    # Resúmenes extensos redactados a mano (tools/resumenes/<norma>.md): «## apartado» y debajo su texto.
+    for f in sorted((ROOT / 'tools' / 'resumenes').glob('*.md')):
+        try:
+            s = [[h.strip(), b.strip(), ''] for h, b in re.findall(r'^## (.+)\n((?:(?!## ).*\n?)*)', f.read_text(encoding='utf-8'), re.M)]
+            both('resum_' + f.stem, {'src': 'Resumen de la app sobre el texto oficial', 'date': HOY, 's': s})
+        except Exception as e: fail('resumen ' + f.stem, e)
     CAT.write_bytes(json.dumps(cat, ensure_ascii=False, indent=1).encode('utf-8'))
     manifest(cat)
     # Informe público de la última ejecución. Además deja actividad en el repositorio: sin ella GitHub para las tareas programadas a los 60 días.
