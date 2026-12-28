@@ -275,6 +275,9 @@ def main():
             except Exception as e: fail(k + ' ' + lang, e)
     CAT.write_bytes(json.dumps(cat, ensure_ascii=False, indent=1).encode('utf-8'))
     manifest(cat)
+    # Informe público de la última ejecución. Además deja actividad en el repositorio: sin ella GitHub para las tareas programadas a los 60 días.
+    (OUT / 'estado.txt').write_text('Última ejecución: %s\nFallos: %d\n%s' % (datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), len(FALLOS), ''.join(f + '\n' for f in FALLOS)), encoding='utf-8')
     print('FALLOS:', FALLOS)
+    if len(FALLOS) > 20: sys.exit(1)  # casi nada se ha podido descargar: que GitHub avise por correo
 
 main()
