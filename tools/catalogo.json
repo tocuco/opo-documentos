@@ -1,0 +1,303 @@
+{
+ "leyes": {
+  "ce": {
+   "eli": "es/c/1978/12/27/(1)",
+   "boe": "BOE-A-1978-31229"
+  },
+  "logp": {
+   "eli": "es/lo/1979/09/26/1",
+   "boe": "BOE-A-1979-23708"
+  },
+  "rp": {
+   "eli": "es/rd/1996/02/09/190",
+   "boe": "BOE-A-1996-3307"
+  },
+  "eac": {
+   "eli": "es/lo/2006/07/19/6",
+   "boe": "BOE-A-2006-13087"
+  },
+  "loreg": {
+   "eli": "es/lo/1985/06/19/5",
+   "boe": "BOE-A-1985-11672"
+  },
+  "lecrim": {
+   "eli": "es/rd/1882/09/14/(1)",
+   "boe": "BOE-A-1882-6036"
+  },
+  "cp": {
+   "eli": "es/lo/1995/11/23/10",
+   "boe": "BOE-A-1995-25444"
+  },
+  "lopj": {
+   "eli": "es/lo/1985/07/01/6",
+   "boe": "BOE-A-1985-12666"
+  },
+  "lohc": {
+   "eli": "es/lo/1984/05/24/6",
+   "boe": "BOE-A-1984-11620"
+  },
+  "l39": {
+   "eli": "es/l/2015/10/01/39",
+   "boe": "BOE-A-2015-10565"
+  },
+  "trebep": {
+   "eli": "es/rdlg/2015/10/30/5",
+   "boe": "BOE-A-2015-11719"
+  },
+  "d329": {
+   "eli": "es-ct/d/2006/09/05/329",
+   "boe": null
+  },
+  "l1_2026": {
+   "eli": "es-ct/l/2026/02/04/1",
+   "boe": null
+  },
+  "l19_2014": {
+   "eli": "es-ct/l/2014/12/29/19",
+   "boe": "BOE-A-2015-470"
+  }
+ },
+ "circulares": [
+  {
+   "id": "c2_2025",
+   "path": "/web/.content/documents/arxius/Circular_2_2025_refosa-CP.pdf"
+  },
+  {
+   "id": "c2_2005",
+   "path": "/web/.content/documents/arxius/doc_76250582_1.pdf"
+  },
+  {
+   "id": "c1_2005",
+   "path": "/web/.content/documents/arxius/doc_23503917_1.pdf"
+  },
+  {
+   "id": "c2_2001",
+   "path": "/web/.content/documents/arxius/doc_16558741_1.pdf"
+  },
+  {
+   "id": "c4_2021",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/serveis_penitenciaris/instruccions_i_circulars/circulars/circular-4-2021.pdf"
+  },
+  {
+   "id": "c2_2011",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/circular_codi_etic_execucio_penal.pdf"
+  },
+  {
+   "id": "c1_2025",
+   "path": "/web/.content/documents/arxius/Circular-1_2025_Assistencia-Juridica-Adults.pdf"
+  },
+  {
+   "id": "c1_2021",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/circular-1-2021-videovigilancia.pdf"
+  },
+  {
+   "id": "c1_2010",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/circular1_2010.pdf"
+  },
+  {
+   "id": "c1_2022",
+   "path": "/web/.content/documents/instruccions_i_circulars/circular-1-2022-contencions.pdf"
+  },
+  {
+   "id": "c3_2021",
+   "path": "/web/.content/documents/instruccions_i_circulars/circular-3-2021.pdf"
+  },
+  {
+   "id": "c2_2017",
+   "path": "/web/.content/home/departament/legislacio/instruccions_i_circulars/instruccio_SP_2_2017.pdf"
+  },
+  {
+   "id": "c2_2008",
+   "path": "/web/.content/documents/arxius/circular2_2008.pdf"
+  },
+  {
+   "id": "c1_2008",
+   "path": "/web/.content/documents/instruccions_i_circulars/circular1_2008.pdf"
+  },
+  {
+   "id": "c5_2004",
+   "path": "/web/.content/documents/arxius/doc_80123073_1.pdf"
+  },
+  {
+   "id": "c3_2001",
+   "path": "/web/.content/documents/arxius/doc_55536686_1.pdf"
+  },
+  {
+   "id": "c2_2019",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/serveis_penitenciaris/instruccions_i_circulars/circulars/circular-2-2019.pdf"
+  },
+  {
+   "id": "c1_2017",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/serveis_penitenciaris/instruccions_i_circulars/circulars/circular1_2017_llib_cond.pdf"
+  },
+  {
+   "id": "c1_1999",
+   "path": "/web/.content/documents/arxius/doc_27548502_1.pdf"
+  },
+  {
+   "id": "c2_2024",
+   "path": "/web/.content/documents/instruccions_i_circulars/circular2-2024.pdf"
+  },
+  {
+   "id": "i2_2021",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-2-2021-programa-prevencio-suicidis.pdf"
+  },
+  {
+   "id": "i1_2025",
+   "path": "/web/.content/documents/arxius/instruccio-1-2025.pdf"
+  },
+  {
+   "id": "i4_2026",
+   "path": "/web/.content/home/instruccio_4/Instruccio-4_26-circuit-comunicacio-centres-penitenciaris.pdf"
+  },
+  {
+   "id": "i5_2020",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-5-2020-presentacio-voluntaria-centres-oberts.pdf"
+  },
+  {
+   "id": "i3_2015",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/instruccio_reforma_lo15.pdf"
+  },
+  {
+   "id": "i2_2008",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio2_2008.pdf"
+  },
+  {
+   "id": "i8_2006",
+   "path": "/web/.content/documents/arxius/doc_42120510_1.pdf"
+  },
+  {
+   "id": "i2_2005",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/serveis_penitenciaris/instruccions_i_circulars/i2_2005_doc_protegida.pdf"
+  },
+  {
+   "id": "i6_2005",
+   "path": "/web/.content/documents/arxius/doc_22002965_1.pdf"
+  },
+  {
+   "id": "i5_2005",
+   "path": "/web/.content/documents/arxius/doc_29421630_1.pdf"
+  },
+  {
+   "id": "i1_2014",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/instruccio_1_2014_sp_certificats_estada.pdf"
+  },
+  {
+   "id": "i1_2013",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/instruccio1_2013.pdf"
+  },
+  {
+   "id": "i3_2026",
+   "path": "/web/.content/documents/instruccions_i_circulars/Text-refos-Instruccio-3-26_Principi-indemnitat.pdf"
+  },
+  {
+   "id": "i1_2018",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-lots-higienics-1-2018.pdf"
+  },
+  {
+   "id": "i3_2023",
+   "path": "/web/.content/documents/instruccions_i_circulars/Instruccio-3-2023-limitacions-regimentals-control-alt-risc-violencia.pdf"
+  },
+  {
+   "id": "i3_2022",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-3-2022-sp.pdf"
+  },
+  {
+   "id": "i2_2022",
+   "path": "/web/.content/home/ambits/reinsercio_i_serveis_peni/instruccions_i_circulars/instruccio-2-2022.pdf"
+  },
+  {
+   "id": "i1_2019",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio1-2019-sp.pdf"
+  },
+  {
+   "id": "i2_2015",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio02_2015.pdf"
+  },
+  {
+   "id": "i2_2010",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio_2_2010.pdf"
+  },
+  {
+   "id": "i2_2009",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio_2_2009.pdf"
+  },
+  {
+   "id": "i1_2009",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio1_2009.pdf"
+  },
+  {
+   "id": "i7_2006",
+   "path": "/web/.content/documents/arxius/doc_39936820_1.pdf"
+  },
+  {
+   "id": "i4_2006",
+   "path": "/web/.content/documents/arxius/doc_19444776_1.pdf"
+  },
+  {
+   "id": "i3_2006",
+   "path": "/web/.content/documents/arxius/doc_13136260_1.pdf"
+  },
+  {
+   "id": "i3_2018",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-3-2018-ep.pdf"
+  },
+  {
+   "id": "i4_2005",
+   "path": "/web/.content/documents/instruccions_i_circulars/i4_2005_condicions_permisos.pdf"
+  },
+  {
+   "id": "i2_2003",
+   "path": "/web/.content/documents/arxius/doc_48980999_1.pdf"
+  },
+  {
+   "id": "i2_2019",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio-2-2019.pdf"
+  },
+  {
+   "id": "i1_2010",
+   "path": "/web/.content/documents/instruccions_i_circulars/instruccio_1_2010.pdf"
+  },
+  {
+   "id": "i1_2007",
+   "path": "/web/.content/documents/instruccions_i_circulars/i1_2007_sam_medi_obert.pdf"
+  },
+  {
+   "id": "i3_2005",
+   "path": "/web/.content/documents/instruccions_i_circulars/i3_2005_normativa__dert.pdf"
+  }
+ ],
+ "examen": [
+  [
+   "ju033_test",
+   "Test de conocimientos, turno libre, modelo A (plantilla modificada)",
+   "https://justicia.gencat.cat/.content/home/serveis/treballar_depart/oposicions/ju033/1r-exercici-torn-lliure-model-a-questionari-i-plantilla-correccio-ju033-modif.pdf"
+  ],
+  [
+   "ju033_supuesto",
+   "Enunciado del supuesto práctico",
+   "https://justicia.gencat.cat/.content/home/serveis/treballar_depart/oposicions/ju033/2n-exercici-enunciat-suposit-practic-ju033.pdf"
+  ],
+  [
+   "ju033_supuesto_test",
+   "Preguntas del supuesto práctico, modelo A (plantilla modificada)",
+   "https://justicia.gencat.cat/.content/home/serveis/treballar_depart/oposicions/ju033/2n-exercici-torn-lliure-model-a-questionari-i-plantilla-correccio-ju033-modif.pdf"
+  ]
+ ],
+ "dogc": [
+  [
+   "tem_especifico",
+   "Temario de la parte específica (Resolució JUS/4591/2024)",
+   "1002936"
+  ],
+  [
+   "tem_mod11",
+   "Cambio del temario, tema 11 (Resolució JUS/3446/2026)",
+   "1055545"
+  ]
+ ],
+ "listados": [
+  "https://justicia.gencat.cat/ca/ambits/reinsercio_i_serveis_penitenciaris/serveis_penitenciaris/instruccions_i_circulars/circulars/",
+  "https://justicia.gencat.cat/ca/ambits/reinsercio_i_serveis_penitenciaris/serveis_penitenciaris/instruccions_i_circulars/instruccions/"
+ ]
+}
